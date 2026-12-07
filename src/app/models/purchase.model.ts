@@ -46,6 +46,7 @@ export interface Purchase {
   cgstAmount?: number;
   sgstAmount?: number;
   igstAmount?: number;
+  transportCharges?: number;
   totalAmount?: number;
   reverted?: boolean;
   createdAt?: string;
@@ -76,12 +77,14 @@ export interface PurchaseTotals {
   cgst: number;
   sgst: number;
   igst: number;
+  transport: number
   total: number;
 }
 
 export function calcTotals(
   lines: { amount: number; cgst: number; sgst: number }[],
-  taxMode: TaxMode
+  taxMode: TaxMode,
+  transportCharges = 0
 ): PurchaseTotals {
   let taxable = 0, cgst = 0, sgst = 0, igst = 0;
   for (const l of lines) {
@@ -94,5 +97,6 @@ export function calcTotals(
     }
   }
   const t = round2(taxable), c = round2(cgst), s = round2(sgst), i = round2(igst);
-  return { taxable: t, cgst: c, sgst: s, igst: i, total: round2(t + c + s + i) };
+  const tr = round2(Math.max(0, Number(transportCharges) || 0));
+  return { taxable: t, cgst: c, sgst: s, igst: i, transport: tr, total: round2(t + c + s + i + tr) };
 }

@@ -371,6 +371,10 @@
                 <span class="review-value">₹{{ totals.sgst | number:'1.2-2' }}</span>
               </div>
             </ng-template>
+            <div class="review-field" *ngIf="totals.transport > 0">
+                <span class="review-label">Transport / Courier</span>
+                <span class="review-value">₹{{ totals.transport | number:'1.2-2' }}</span>
+              </div>
             <div class="review-field highlight">
               <span class="review-label">Grand Total</span>
               <span class="review-value">₹{{ totals.total | number:'1.2-2' }}</span>
@@ -378,6 +382,19 @@
           </div>
           <p class="review-hint review-hint-desktop">You can remove individual items in the table on the left.</p>
           <p class="review-hint review-hint-mobile">Scroll up to view or remove individual items before saving.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="transportCharges">Transport / Courier Charges (₹)</label>
+          <input
+            type="number"
+            id="transportCharges"
+            min="0"
+            step="0.01"
+            placeholder="0.00"
+            [(ngModel)]="transportCharges"
+            [ngModelOptions]="{ standalone: true }"
+          />
         </div>
 
         <div class="review-section">

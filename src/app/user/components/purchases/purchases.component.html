@@ -205,6 +205,10 @@
           <div><span>CGST</span><span>₹{{ selected.cgstAmount | number:'1.2-2' }}</span></div>
           <div><span>SGST</span><span>₹{{ selected.sgstAmount | number:'1.2-2' }}</span></div>
         </ng-template>
+        <div *ngIf="(selected.transportCharges ?? 0) > 0">
+          <span>Transport / Courier</span>
+          <span>₹{{ selected.transportCharges | number:'1.2-2' }}</span>
+        </div>
         <div class="pd-total"><span>Total</span><span>₹{{ selected.totalAmount | number:'1.2-2' }}</span></div>
         <div *ngIf="selected.paymentStatus"><span>Paid</span><span>₹{{ selected.paidAmount | number:'1.2-2' }}</span></div>
         <div class="pd-due" *ngIf="(selected.outstandingAmount ?? 0) > 0"><span>Outstanding</span><span>₹{{ selected.outstandingAmount | number:'1.2-2' }}</span></div>

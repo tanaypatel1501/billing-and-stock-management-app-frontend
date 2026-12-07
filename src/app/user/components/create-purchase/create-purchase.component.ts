@@ -84,6 +84,9 @@ export class CreatePurchaseComponent implements OnInit, OnDestroy {
   items: DraftItem[] = [];
   expandedIndex: number | null = null;
 
+  // ---- transport / courier ----
+  transportCharges: number | null = null;
+
   readonly months = MONTHS;
   readonly years: number[] = Array.from({ length: 12 }, (_, i) => new Date().getFullYear() + i);
 
@@ -422,7 +425,8 @@ export class CreatePurchaseComponent implements OnInit, OnDestroy {
   get totals(): PurchaseTotals {
     return calcTotals(
       this.items.map(i => ({ amount: i.amount, cgst: i.cgst, sgst: i.sgst })),
-      this.taxMode
+      this.taxMode,
+      this.transportCharges ?? 0
     );
   }
 
@@ -449,6 +453,11 @@ export class CreatePurchaseComponent implements OnInit, OnDestroy {
       this.alertService.error('Add at least one item to submit.', 'No Items', 3000);
       return;
     }
+    const rawTransport = this.transportCharges;
+    if (rawTransport !== null && rawTransport !== undefined && Number(rawTransport) < 0) {
+      this.alertService.error('Transport / courier charges cannot be negative.');
+      return;
+    }
 
     if (this.paidNow && this.payDate && this.payDate > todayLocal()) {
       this.alertService.error('Payment date cannot be in the future.');
@@ -460,6 +469,7 @@ export class CreatePurchaseComponent implements OnInit, OnDestroy {
       supplierInvoiceNo: String(this.form1.value.invoiceNo).trim(),
       invoiceDate: this.form1.value.invoiceDate,
       taxMode: this.taxMode,
+      transportCharges: this.totals.transport,
       purchaseItems: this.items.map(i => ({
         productId: i.productId,
         batchNo: i.batchNo,

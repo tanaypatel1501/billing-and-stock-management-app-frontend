@@ -77,6 +77,10 @@
             : data.bill.gstin }}
         </span>
       </div>
+      <div class="t2-party-row" *ngIf="data.bill?.phoneNo">
+        <span class="t2-party-label">Phone:</span>
+        <span>{{ data.bill.phoneNo }}</span>
+      </div>
     </div>
   </div>
 

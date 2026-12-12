@@ -27,6 +27,8 @@ const PATTERNS = {
   PAN:     /^[A-Z]{5}[0-9]{4}[A-Z]$/i,
   AADHAAR: /^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$/
 };
+// 10 to 13 digits, optional leading +, spaces or hyphens allowed (matches the backend)
+const PHONE_PATTERN = /^\s*(?=(?:\D*\d){10,13}\D*$)\+?[0-9 \-]{10,19}\s*$/;
 
 @Component({
   selector: 'app-purchasers',
@@ -103,7 +105,8 @@ export class PurchasersComponent implements OnInit {
       name:  [null, Validators.required],
       dl1:   [null, [Validators.pattern(/^[A-Z0-9\-\/\s]{10,30}$/i)]],
       dl2:   [null, [Validators.pattern(/^[A-Z0-9\-\/\s]{10,30}$/i)]],
-      gstin: [null, [Validators.pattern(PATTERNS.GST)]]
+      gstin: [null, [Validators.pattern(PATTERNS.GST)]],
+      phoneNo: [null, [Validators.pattern(PHONE_PATTERN)]]
     });
   }
 
@@ -233,7 +236,8 @@ export class PurchasersComponent implements OnInit {
       name:  p.name,
       dl1:   p.dl1   === 'N/A' ? null : p.dl1,
       dl2:   p.dl2   === 'N/A' ? null : p.dl2,
-      gstin: p.gstin === 'N/A' ? null : p.gstin
+      gstin: p.gstin === 'N/A' ? null : p.gstin,
+      phoneNo: p.phoneNo || null
     });
     this.showModal = true;
   }
@@ -259,7 +263,8 @@ export class PurchasersComponent implements OnInit {
       name:   raw.name,
       dl1:    raw.dl1?.trim()   || 'N/A',
       dl2:    raw.dl2?.trim()   || 'N/A',
-      gstin:  raw.gstin?.trim() || 'N/A'
+      gstin:  raw.gstin?.trim() || 'N/A',
+      phoneNo: raw.phoneNo?.trim() || null
     }).subscribe({
       next: (saved) => {
         const idx = this.allPurchasers.findIndex(p => p.id === this.editingId);

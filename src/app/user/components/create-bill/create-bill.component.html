@@ -166,7 +166,19 @@
               <span *ngIf="documentType === 'AADHAAR'">Format: 12 numeric digits (Should not start with 0 or 1).</span>
             </div>
           </div>
-
+          <div class="form-group">
+            <label for="phoneNo">Phone No. <span class="mrp-hint" style="color:#777;font-weight:400;">Optional</span></label>
+            <input
+              type="tel"
+              id="phoneNo"
+              maxlength="20"
+              placeholder="Phone No."
+              formControlName="phoneNo"
+              [class.error]="billForm1.get('phoneNo')?.invalid && billForm1.get('phoneNo')?.touched">
+            <div class="error-msg info" *ngIf="billForm1.get('phoneNo')?.hasError('pattern') && billForm1.get('phoneNo')?.touched">
+              Enter 10–13 digits; +, spaces and hyphens allowed.
+            </div>
+          </div>
           <div class="form-group">
             <label for="invoiceDate">Invoice Date</label>
             <div class="date-field-wrap">
@@ -373,6 +385,10 @@
             <div class="review-field" *ngIf="step1Data.gstin && step1Data.gstin !== 'N/A'">
               <span class="review-label">{{ documentTypeLabel }}</span>
               <span class="review-value">{{ step1Data.gstin }}</span>
+            </div>
+            <div class="review-field" *ngIf="step1Data.phoneNo">
+              <span class="review-label">Phone No.</span>
+              <span class="review-value">{{ step1Data.phoneNo }}</span>
             </div>
             <div class="review-field">
               <span class="review-label">Invoice Date</span>

@@ -52,19 +52,26 @@
           <span class="info-label">DL No.:</span>
           <span>{{ data.bill.dl1 }}</span>
         </div>
-        <div class="info-item" *ngIf="data.bill?.gstin">
-          <span class="info-label">{{ getIdentificationLabel(data.bill.gstin) }}:</span>
-          <span>
-            {{ getIdentificationLabel(data.bill.gstin) === 'Aadhaar'
-              ? (data.bill.gstin | slice:0:4) + ' ' + (data.bill.gstin | slice:4:8) + ' ' + (data.bill.gstin | slice:8:12)
-              : data.bill.gstin }}
-          </span>
+        <div class="info-item">
+          <ng-container *ngIf="data.bill?.gstin">
+            <span class="info-label">{{ getIdentificationLabel(data.bill.gstin) }}:</span>
+            <span>
+              {{ getIdentificationLabel(data.bill.gstin) === 'Aadhaar'
+                ? (data.bill.gstin | slice:0:4) + ' ' + (data.bill.gstin | slice:4:8) + ' ' + (data.bill.gstin | slice:8:12)
+                : data.bill.gstin }}
+            </span>
+          </ng-container>
         </div>
         <div class="info-item">
           <span class="info-label empty"></span>
           <span>{{ data.bill.dl2 }}</span>
         </div>
-        <div class="info-item"></div>
+        <div class="info-item">
+          <ng-container *ngIf="data.bill?.phoneNo">
+            <span class="info-label">Ph. No.:</span>
+            <span>{{ data.bill.phoneNo }}</span>
+          </ng-container>
+        </div>
         <div class="info-item">
           <span class="info-label">Invoice No:</span>
           <span>{{ data.bill.id }}</span>

@@ -59,6 +59,7 @@
             <div class="card-meta">
               <span class="meta-tag" *ngIf="p.dl1 && p.dl1 !== 'N/A'">DL1: {{ p.dl1 }}</span>
               <span class="meta-tag" *ngIf="p.dl2 && p.dl2 !== 'N/A'">DL2: {{ p.dl2 }}</span>
+              <span class="meta-tag" *ngIf="p.phoneNo">Ph: {{ p.phoneNo }}</span>
               <span class="meta-tag id-tag" *ngIf="getIdLabel(p)">
                 <fa-icon [icon]="faIdCard"></fa-icon>
                 {{ getIdLabel(p) }}: {{ p.gstin }}
@@ -163,6 +164,14 @@
           <span *ngIf="documentType === 'GST'">Format: 2 digits, 10 chars (PAN), 1 char, 1 char, 'Z', 1 char.</span>
           <span *ngIf="documentType === 'PAN'">Format: 5 Letters, 4 Digits, 1 Letter (e.g. ABCDE1234F).</span>
           <span *ngIf="documentType === 'AADHAAR'">12 numeric digits, should not start with 0 or 1.</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone No. <span class="optional">Optional</span></label>
+        <input type="tel" formControlName="phoneNo" maxlength="20" placeholder="Phone No."
+          [class.error]="editForm.get('phoneNo')?.invalid && editForm.get('phoneNo')?.touched">
+        <div class="error-msg info" *ngIf="editForm.get('phoneNo')?.hasError('pattern') && editForm.get('phoneNo')?.touched">
+          Enter 10–13 digits; +, spaces and hyphens allowed.
         </div>
       </div>
     </form>

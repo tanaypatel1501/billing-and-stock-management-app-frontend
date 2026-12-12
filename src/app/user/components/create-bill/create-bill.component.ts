@@ -14,6 +14,8 @@ const PATTERNS = {
   PAN: /^[A-Z]{5}[0-9]{4}[A-Z]$/i,
   AADHAAR: /^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$/
 };
+// 10 to 13 digits, optional leading +, spaces or hyphens allowed (matches the backend)
+const PHONE_PATTERN = /^\s*(?=(?:\D*\d){10,13}\D*$)\+?[0-9 \-]{10,19}\s*$/;
 
 @Component({
   selector: 'app-create-bill',
@@ -83,6 +85,7 @@ export class CreateBillComponent implements OnInit, OnDestroy {
       dl1: [null, [Validators.pattern(/^[A-Z0-9\-\/\s]{10,30}$/i)]],
       dl2: [null, [Validators.pattern(/^[A-Z0-9\-\/\s]{10,30}$/i)]],
       gstin: [null, [Validators.pattern(PATTERNS.GST)]],
+      phoneNo: [null, [Validators.pattern(PHONE_PATTERN)]],
       invoiceDate: [null, Validators.required]
     });
 
@@ -435,6 +438,7 @@ export class CreateBillComponent implements OnInit, OnDestroy {
         dl1: raw.dl1?.trim() || 'N/A',
         dl2: raw.dl2?.trim() || 'N/A',
         gstin: raw.gstin?.trim() || 'N/A',
+        phoneNo: raw.phoneNo?.trim() || null,
         purchaserId: this.selectedPurchaserId ?? undefined
       };
 
@@ -443,7 +447,8 @@ export class CreateBillComponent implements OnInit, OnDestroy {
         name: this.step1Data.purchaserName,
         dl1: this.step1Data.dl1,
         dl2: this.step1Data.dl2,
-        gstin: this.step1Data.gstin
+        gstin: this.step1Data.gstin,
+        phoneNo: this.step1Data.phoneNo
       }).subscribe({
         next: (saved) => {
           this.selectedPurchaserId = saved.id;
@@ -561,6 +566,7 @@ export class CreateBillComponent implements OnInit, OnDestroy {
       dl1: p.dl1 === 'N/A' ? null : p.dl1,
       dl2: p.dl2 === 'N/A' ? null : p.dl2,
       gstin: p.gstin === 'N/A' ? null : p.gstin,
+      phoneNo: p.phoneNo || null,
     });
 
     this.showPurchaserDropdown = false;
@@ -601,6 +607,7 @@ export class CreateBillComponent implements OnInit, OnDestroy {
       dl1: this.step1Data.dl1,
       dl2: this.step1Data.dl2,
       gstin: this.step1Data.gstin,
+      phoneNo: this.step1Data.phoneNo,
       invoiceDate: this.step1Data.invoiceDate,
       billItems: this.step2Data.map(item => ({
         stockId: item.stockId,

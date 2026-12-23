@@ -540,12 +540,201 @@ body.modal-open {
   background-color: var(--gstm-danger-bg);
   
   &:hover {
-    background-color: var(--gst-danger-bg-hover);
+    background-color: var(--gstm-danger-bg-hover);
   }
 
   .product-name {
     color: #c92a2a; 
   }
+}
+
+.modern-stock-table tbody tr.near-expiry-row {
+  background-color: var(--gstm-warning-bg);
+
+  &:hover {
+    background-color: var(--gstm-warning-bg-hover);
+  }
+}
+
+.near-expiry-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--gstm-warning-text);
+  cursor: default;
+  outline: none;
+
+  .ne-triangle {
+    transition: opacity 0.15s ease, transform 0.3s ease;
+  }
+
+  // Starts as a small circle exactly over the triangle, then grows into a pill
+  .ne-bubble {
+    position: absolute;
+    left: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    height: 28px;
+    max-width: 28px;
+    padding: 0;
+    border-radius: 14px;
+    background: var(--gstm-warning);
+    color: transparent;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: max-width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                padding 0.3s ease,
+                opacity 0.15s ease,
+                color 0.1s ease;
+
+    &::before {
+      content: '!';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #5c3d00;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    .ne-triangle {
+      opacity: 0;
+      transform: scale(0.6) rotate(-15deg);
+    }
+
+    .ne-bubble {
+      max-width: 340px;
+      padding: 0 12px 0 38px;
+      opacity: 1;
+      color: #5c3d00;
+      transition-delay: 0s, 0s, 0s, 0.12s; // text appears once the bubble has started growing
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .near-expiry-icon .ne-triangle,
+  .near-expiry-icon .ne-bubble,
+  .expired-wrap .expired-label,
+  .expired-wrap .ex-bubble,
+  .expired-wrap .ex-msg { transition: none; }
+}
+
+.text-warning {
+  color: var(--gstm-warning-text) !important;
+  font-weight: 700;
+}
+
+.near-expiry-label {
+  display: none; // desktop uses the triangle icon; cards on phones use this badge
+  background: var(--gstm-warning);
+  color: #5c3d00;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .near-expiry-icon { display: none; }
+  .near-expiry-label { display: inline-block; }
+}
+
+.expired-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: default;
+  outline: none;
+
+  .expired-label {
+    transition: opacity 0.15s ease;
+  }
+
+  // Starts exactly the size of the badge, then grows into a pill
+  .ex-bubble {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    max-width: 58px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--gstm-danger);
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: max-width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                height 0.25s ease,
+                border-radius 0.25s ease,
+                padding 0.25s ease,
+                opacity 0.12s ease;
+  }
+
+  .ex-title {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .ex-msg {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    .expired-label { opacity: 0; }
+
+    .ex-bubble {
+      height: 28px;
+      max-width: 380px;
+      padding: 0 12px;
+      border-radius: 14px;
+      opacity: 1;
+    }
+
+    .ex-msg {
+      opacity: 1;
+      transition-delay: 0.12s;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .expired-wrap .ex-bubble { display: none; }
 }
 
 .name-container {

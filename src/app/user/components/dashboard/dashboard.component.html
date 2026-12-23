@@ -171,20 +171,44 @@
                     class="mobile-card" 
                     [class.expanded]="expandedIndex === i"
                     [class.expired-row]="isExpired(item.expiryDate)"
+                    [class.near-expiry-row]="isNearExpiry(item.expiryDate, item.quantity)"
                     (click)="toggleCard(i); $event.stopPropagation()">
                   <td class="expandable" data-label="#" scope="row">{{ i + 1 }}</td>
                   <td data-label="Product Name" class="product-name">
                     <div class="name-container">
                       {{ item.product.name }}
-                      <span *ngIf="isExpired(item.expiryDate)" class="expired-label" title="Item Expired">
-                        EXPIRED
+                      <span *ngIf="isExpired(item.expiryDate)"
+                            class="expired-wrap"
+                            tabindex="0"
+                            aria-label="Expired. Do not sell. Return to supplier or dispose.">
+                        <span class="expired-label">EXPIRED</span>
+                        <span class="ex-bubble" role="tooltip">
+                          <span class="ex-title">EXPIRED</span>
+                          <span class="ex-msg">Do not sell. Return to supplier or dispose.</span>
+                        </span>
+                      </span>
+                      <span *ngIf="isNearExpiry(item.expiryDate, item.quantity)"
+                            class="near-expiry-icon"
+                            tabindex="0"
+                            aria-label="Near expiry. Prioritize selling it.">
+                        <svg class="ne-triangle" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                          <path d="M12 4.5 3.5 19.5h17L12 4.5z" fill="currentColor" stroke="currentColor"
+                                stroke-width="3" stroke-linejoin="round"/>
+                          <rect x="11" y="9.5" width="2" height="5.5" rx="1" fill="#fff"/>
+                          <circle cx="12" cy="17.4" r="1.1" fill="#fff"/>
+                        </svg>
+                        <span class="ne-bubble" role="tooltip">This product is near expiry. Prioritize selling it.</span>
+                      </span>
+                      <span *ngIf="isNearExpiry(item.expiryDate, item.quantity)"
+                            class="near-expiry-label">
+                        NEAR EXPIRY
                       </span>
                     </div>
                   </td>
                   <td class="expandable" data-label="Packing">{{ item.product.packing }}</td>
                   <td class="expandable" data-label="HSN">{{ item.product.hsn }}</td>
                   <td class="expandable" data-label="Batch No.">{{ item.batchNo }}</td>
-                  <td data-label="Expiry Date" [class.text-danger]="isExpired(item.expiryDate)">{{ item.expiryDate | date:'MM/yyyy' }}</td>
+                  <td data-label="Expiry Date" [class.text-danger]="isExpired(item.expiryDate)" [class.text-warning]="isNearExpiry(item.expiryDate, item.quantity)">{{ item.expiryDate | date:'MM/yyyy' }}</td>
                   <td data-label="Quantity"><span class="quantity-badge">{{ item.quantity | number }}</span></td>
                   <td data-label="MRP" class="price">₹{{ (item.mrp ?? item.product.mrp) | number }}</td>
                   <td class="expandable" data-label="IGST" *ngIf="details.taxMode === 'IGST'">

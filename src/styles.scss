@@ -26,6 +26,9 @@
   --gstm-success-bg: #e6fcf5;
   --gstm-danger-bg: #fff5f5;
   --gstm-danger-bg-hover: #ffe3e3;
+  --gstm-warning-bg: #fffbe6;
+  --gstm-warning-bg-hover: #fff3bf;
+  --gstm-warning-text: #e67700;
 }
 
 /* --- DARK THEME OVERRIDES --- */
@@ -44,7 +47,10 @@
   --gstm-success-text: #63e6be;
   --gstm-success-bg: #062d24;
   --gstm-danger-bg: #1f0d0d;
---gstm-danger-bg-hover: #2b1414;
+  --gstm-danger-bg-hover: #2b1414;
+  --gstm-warning-bg: #2a2410;
+  --gstm-warning-bg-hover: #3a3216;
+  --gstm-warning-text: #fcc419;
 }
 
 html {

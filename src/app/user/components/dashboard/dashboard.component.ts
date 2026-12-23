@@ -361,6 +361,19 @@ private applyStockPage(data: any, append: boolean): void {
     });
   }
 
+  // Batches expiring within this many days (and not expired yet) are flagged to sell first
+  private readonly NEAR_EXPIRY_DAYS = 90;
+
+  isNearExpiry(dateString: string, quantity?: number): boolean {
+    if (!dateString || this.isExpired(dateString)) return false;
+    if (quantity !== undefined && quantity <= 0) return false;
+    const expiryDate = new Date(dateString);
+    const limit = new Date();
+    limit.setHours(0, 0, 0, 0);
+    limit.setDate(limit.getDate() + this.NEAR_EXPIRY_DAYS);
+    return expiryDate <= limit;
+  }
+
   isExpired(dateString: string): boolean {
     if (!dateString) return false;
     const expiryDate = new Date(dateString);

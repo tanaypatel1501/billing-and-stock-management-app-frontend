@@ -31,7 +31,7 @@ interface ChatMsg {
 }
 
 const GREETED_KEY = 'gstm_bot_greeted';
-const HELLO = 'Hi! Ask me about your sales, bills or products.';
+const HELLO = 'Hi! Ask me about your sales, dues, purchases, suppliers or stock.';
 
 @Component({
   selector: 'app-sales-chatbot',
@@ -57,8 +57,10 @@ export class SalesChatbotComponent implements OnInit, OnDestroy {
 
   readonly suggestions = [
     'Revenue this month?',
-    'Top 5 selling products',
-    'How many bills are unpaid?'
+    'Profit this month?',
+    'Who owes me the most?',
+    'How much do I owe suppliers?',
+    'Top 5 selling products'
   ];
 
   messages: ChatMsg[] = [{ role: 'bot', text: HELLO }];
